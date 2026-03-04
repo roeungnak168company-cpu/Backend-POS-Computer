@@ -20,7 +20,7 @@ use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-
+// Protected Routes
 Route::middleware(['auth:api'])->group(function () {
     Route::apiResource('users', UserController::class);
     // Route Roles

@@ -161,11 +161,10 @@ class ProductController extends Controller
      */
     public function reduceStock(Request $request, $id)
     {
+        $product = Product::find($id);
         $request->validate([
             'quantity' => 'required|integer|min:1',
         ]);
-
-        $product = Product::find($id);
 
         if (!$product) {
             return response()->json([

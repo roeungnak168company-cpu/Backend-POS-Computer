@@ -14,16 +14,18 @@ class SupplierController extends Controller
     public function index(Request $request)
     {
         $query = Supplier::query();
+
+        // search and filter
         if ($request->filled('text_search')) {
             $query->where('name', 'like', '%' . $request->text_search . '%');
         }
-
         if ($request->filled('status_filter')) {
             $query->where('status', $request->status_filter);
         }
         if ($request->filled('gender_filter')) {
             $query->where('gender', $request->gender_filter);
         }
+        // end search and filter
 
         return response()->json([
             'list' => $query->orderBy('id', 'desc')->get(),
